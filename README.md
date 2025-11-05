@@ -2,10 +2,25 @@
 
 Portal web oficial de la Comisión Nacional de Acuacultura y Pesca (CONAPESCA) - Oficina Regional Nueva Viga. Sistema digital para la regulación y gestión pesquera en el mercado de mariscos más grande de Latinoamérica.
 
+## 🌐 **Página Web en Vivo**
+
+### 🚀 **Acceso Directo al Portal:**
+**➡️ [https://coyotski.github.io/conapesca-nueva-viga-portal/](https://coyotski.github.io/conapesca-nueva-viga-portal/)**
+
+[![Página Live](https://img.shields.io/badge/Página_Live-Acceder_Ahora-success?style=for-the-badge&logo=internet-explorer)](https://coyotski.github.io/conapesca-nueva-viga-portal/)
+
+### 🔗 **Enlaces Directos a Herramientas:**
+- 🗺️ **[Mapa Interactivo](https://coyotski.github.io/conapesca-nueva-viga-portal/mapa/mapa-interactivo.html)** - Ubicaciones de bodegas del mercado
+- 🐟 **[Sistema de Vedas](https://coyotski.github.io/conapesca-nueva-viga-portal/vedas/consulta-vedas.html)** - Consulta vedas pesqueras oficiales
+- 📖 **[Directorio de Comercializadores](https://coyotski.github.io/conapesca-nueva-viga-portal/directorio/)** - Registro oficial de comerciantes
+
+---
+
 ![Tecnologías](https://img.shields.io/badge/HTML5-E34F26?style=flat&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat&logo=css3&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat&logo=javascript&logoColor=black)
 ![Bootstrap](https://img.shields.io/badge/Bootstrap-7952B3?style=flat&logo=bootstrap&logoColor=white)
+![Licencia MIT](https://img.shields.io/badge/Licencia-MIT-green?style=flat)
 
 ## 📋 Descripción
 
@@ -119,6 +134,14 @@ oficina-pesca-nueva-viga/
    ```
 
 ### Acceso
+
+#### 🌐 **Página Web en Vivo (Recomendado)**
+- **🏠 Portal Principal**: https://coyotski.github.io/conapesca-nueva-viga-portal/
+- **🗺️ Mapa Interactivo**: https://coyotski.github.io/conapesca-nueva-viga-portal/mapa/mapa-interactivo.html
+- **🐟 Sistema de Vedas**: https://coyotski.github.io/conapesca-nueva-viga-portal/vedas/consulta-vedas.html
+- **📖 Directorio**: https://coyotski.github.io/conapesca-nueva-viga-portal/directorio/
+
+#### 💻 **Desarrollo Local**
 - **Portal Principal**: `http://localhost:8000`
 - **Mapa Interactivo**: `http://localhost:8000/mapa/mapa-interactivo.html`
 - **Sistema de Vedas**: `http://localhost:8000/vedas/consulta-vedas.html`
@@ -215,9 +238,11 @@ ESPECIE,NOMBRE CIENTIFICO,ZONA,PERIODO
 - **🌐 CONAPESCA Nacional**: https://www.gob.mx/conapesca
 
 ### Desarrollo y Soporte Técnico
-- **👨‍💻 Desarrollador**: César Cedillo Rodríguez
-- **📧 Email Técnico**: cesar.cedillo@conapesca.gob.mx
-- **🐛 Issues**: [GitHub Issues](https://github.com/Coyotski/oficina-pesca-nueva-viga/issues)
+- **👨‍💻 Desarrollador**: César
+- **📧 Email Técnico**: crciq2010@gmail.com
+- **🐛 Reportar Issues**: [GitHub Issues](https://github.com/Coyotski/conapesca-nueva-viga-portal/issues)
+- **📁 Código Fuente**: [GitHub Repository](https://github.com/Coyotski/conapesca-nueva-viga-portal)
+- **🌐 Página Web**: [Portal en Vivo](https://coyotski.github.io/conapesca-nueva-viga-portal/)
 
 ## 📄 Licencia
 
