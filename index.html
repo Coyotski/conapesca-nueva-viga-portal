@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oficina de la CONAPESCA en la Nueva Viga</title>
+    <meta name="description" content="Portal oficial de la Oficina Regional de CONAPESCA en la Nueva Viga - Sistema digital para la gestión y regulación pesquera en el mercado más grande de Latinoamérica">
+    <meta name="keywords" content="CONAPESCA, pesca, nueva viga, vedas pesqueras, regulación pesquera, oficina regional, directorio bodegas">
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    
+    <!-- Estilos personalizados -->
+    <link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body>
+    <!-- Navegación Principal -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">
+                <i class="fas fa-anchor me-2 text-success"></i>
+                CONAPESCA Nueva Viga
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html">
+                            <i class="fas fa-home me-1"></i>Inicio
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="mapa/mapa-interactivo.html">
+                            <i class="fas fa-map-marked-alt me-1"></i>Mapa Interactivo
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="vedas/consulta-vedas.html">
+                            <i class="fas fa-fish me-1"></i>Consulta de Vedas
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="directorio/index.html">
+                            <i class="fas fa-address-book me-1"></i>Directorio
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contacto">
+                            <i class="fas fa-phone me-1"></i>Contacto
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section bg-success text-white position-relative overflow-hidden">
+        <div class="hero-bg position-absolute top-0 start-0 w-100 h-100 opacity-25"></div>
+        <div class="container position-relative py-5">
+            <div class="row align-items-center min-vh-100">
+                <div class="col-lg-8 mx-auto text-center">
+                    <h1 class="display-3 fw-bold mb-4 text-shadow">
+                        Oficina de la CONAPESCA en la Nueva Viga
+                    </h1>
+                    <p class="lead fs-4 mb-5">
+                        Portal Digital de la Oficina Regional de la Comisión Nacional de Acuacultura y Pesca
+                    </p>
+                    <div class="d-flex flex-column flex-md-row gap-3 justify-content-center">
+                        <a href="#servicios" class="btn btn-light btn-lg px-4 py-3 rounded-pill">
+                            <i class="fas fa-compass me-2"></i>
+                            Explorar Herramientas
+                        </a>
+                        <a href="mapa/mapa-interactivo.html" class="btn btn-outline-light btn-lg px-4 py-3 rounded-pill">
+                            <i class="fas fa-map me-2"></i>
+                            Ver Mapa Interactivo
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll indicator -->
+        <div class="position-absolute bottom-0 start-50 translate-middle-x pb-4">
+            <a href="#servicios" class="text-white text-decoration-none">
+                <i class="fas fa-chevron-down fa-2x animate-bounce"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Estadísticas Rápidas -->
+    <section class="py-4 bg-light border-bottom">
+        <div class="container">
+            <div class="row text-center" id="statsContainer">
+                <div class="col-6 col-md-3">
+                    <div class="stats-item">
+                        <h3 class="fw-bold text-success mb-1" id="totalBodegas">150+</h3>
+                        <small class="text-muted">Bodegas Registradas</small>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="stats-item">
+                        <h3 class="fw-bold text-info mb-1" id="especiesComercializadas">50+</h3>
+                        <small class="text-muted">Especies Comercializadas</small>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="stats-item">
+                        <h3 class="fw-bold text-warning mb-1" id="vedasActivas">12</h3>
+                        <small class="text-muted">Vedas Activas</small>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="stats-item">
+                        <h3 class="fw-bold text-danger mb-1" id="ultimaActualizacion">Hoy</h3>
+                        <small class="text-muted">Última Actualización</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Información sobre CONAPESCA -->
+    <section class="py-5 bg-white">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center mb-5">
+                    <h2 class="display-5 fw-bold text-dark mb-3">CONAPESCA - Comisión Nacional de Acuacultura y Pesca</h2>
+                    <p class="lead text-muted">Regulando y promoviendo el desarrollo sustentable de la pesca y acuacultura en México</p>
+                </div>
+            </div>
+            
+            <div class="row g-4 mb-5">
+                <div class="col-lg-6">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-body p-4">
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="bg-success bg-opacity-10 rounded-circle me-3 d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                                    <i class="fas fa-building fa-lg text-success"></i>
+                                </div>
+                                <h4 class="card-title fw-bold mb-0">¿Qué es CONAPESCA?</h4>
+                            </div>
+                            <p class="card-text text-muted">
+                                La Comisión Nacional de Acuacultura y Pesca es un órgano desconcentrado de la SADER, encargado de 
+                                regular, fomentar y administrar el aprovechamiento de los recursos pesqueros y acuícolas del país.
+                            </p>
+                            <ul class="list-unstyled">
+                                <li class="mb-2">
+                                    <i class="fas fa-check-circle text-success me-2"></i>
+                                    Regulación de la actividad pesquera nacional
+                                </li>
+                                <li class="mb-2">
+                                    <i class="fas fa-check-circle text-success me-2"></i>
+                                    Expedición de permisos y concesiones
+                                </li>
+                                <li class="mb-2">
+                                    <i class="fas fa-check-circle text-success me-2"></i>
+                                    Vigilancia del cumplimiento de vedas
+                                </li>
+                                <li class="mb-0">
+                                    <i class="fas fa-check-circle text-success me-2"></i>
+                                    Promoción del desarrollo sustentable
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-body p-4">
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="bg-info bg-opacity-10 rounded-circle me-3 d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                                    <i class="fas fa-map-marked-alt fa-lg text-info"></i>
+                                </div>
+                                <h4 class="card-title fw-bold mb-0">Oficinas Regionales</h4>
+                            </div>
+                            <p class="card-text text-muted mb-3">
+                                CONAPESCA cuenta con oficinas regionales estratégicamente ubicadas para brindar atención cercana 
+                                a pescadores, acuacultores y comercializadores en todo el país.
+                            </p>
+                            <div class="row g-3">
+                                <div class="col-6">
+                                    <div class="text-center p-2 bg-light rounded">
+                                        <i class="fas fa-water text-primary mb-1"></i>
+                                        <small class="d-block fw-bold">Pacífico Norte</small>
+                                        <small class="text-muted">Mazatlán, Sin.</small>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="text-center p-2 bg-light rounded">
+                                        <i class="fas fa-fish text-info mb-1"></i>
+                                        <small class="d-block fw-bold">Golfo de México</small>
+                                        <small class="text-muted">Veracruz, Ver.</small>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="text-center p-2 bg-light rounded">
+                                        <i class="fas fa-anchor text-success mb-1"></i>
+                                        <small class="d-block fw-bold">Pacífico Sur</small>
+                                        <small class="text-muted">Salina Cruz, Oax.</small>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="text-center p-2 bg-success text-white rounded">
+                                        <i class="fas fa-building text-white mb-1"></i>
+                                        <small class="d-block fw-bold">Central</small>
+                                        <small>Nueva Viga, CDMX</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Funciones específicas de la oficina Nueva Viga -->
+            <div class="row">
+                <div class="col-12">
+                    <div class="card border-0 shadow-sm bg-success text-white">
+                        <div class="card-body p-4">
+                            <div class="row align-items-center">
+                                <div class="col-lg-8">
+                                    <h4 class="card-title fw-bold mb-3">
+                                        <i class="fas fa-star me-2"></i>
+                                        Oficina Regional Nueva Viga - Función Estratégica
+                                    </h4>
+                                    <p class="card-text mb-3">
+                                        Como oficina ubicada en el mercado de mariscos más grande de Latinoamérica, 
+                                        nuestra función es clave para la regulación y control de la comercialización 
+                                        de productos pesqueros que abastecen al centro del país.
+                                    </p>
+                                    <div class="row g-3">
+                                        <div class="col-md-4">
+                                            <small class="d-block">
+                                                <i class="fas fa-certificate me-1"></i>
+                                                <strong>Certificación sanitaria</strong><br>
+                                                Productos del mar
+                                            </small>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <small class="d-block">
+                                                <i class="fas fa-search me-1"></i>
+                                                <strong>Inspección y vigilancia</strong><br>
+                                                Cumplimiento de vedas
+                                            </small>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <small class="d-block">
+                                                <i class="fas fa-handshake me-1"></i>
+                                                <strong>Atención al sector</strong><br>
+                                                Pescadores y comerciantes
+                                            </small>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-4 text-center">
+                                    <div class="bg-white bg-opacity-20 rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center" style="width: 100px; height: 100px;">
+                                        <i class="fas fa-fish fa-3x text-white"></i>
+                                    </div>
+                                    <h5 class="fw-bold mb-1">+500 Toneladas</h5>
+                                    <small class="opacity-75">Productos regulados diariamente</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Servicios Digitales -->
+    <section id="servicios" class="py-5 bg-light">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center mb-5">
+                    <h2 class="display-5 fw-bold text-dark mb-3">Servicios Digitales CONAPESCA</h2>
+                    <p class="lead text-muted">Herramientas digitales para la regulación y gestión pesquera en la Nueva Viga</p>
+                </div>
+            </div>
+            
+            <div class="row g-4">
+                <!-- Mapa Interactivo -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="card service-card h-100 border-0 shadow-sm hover-lift">
+                        <div class="card-body text-center p-4">
+                            <div class="service-icon bg-success bg-opacity-10 rounded-circle mx-auto mb-4 d-flex align-items-center justify-content-center" style="width: 80px; height: 80px;">
+                                <i class="fas fa-map-marked-alt fa-2x text-success"></i>
+                            </div>
+                            <h4 class="card-title fw-bold mb-3">Mapa Interactivo</h4>
+                            <p class="card-text text-muted mb-4">
+                                Explora las ubicaciones precisas de las bodegas comerciales del Mercado de la Nueva Viga con tecnología de mapas satelitales.
+                            </p>
+                            <ul class="list-unstyled text-start small mb-4">
+                                <li class="mb-2">
+                                    <i class="fas fa-check text-success me-2"></i>
+                                    Vista satelital y de calles
+                                </li>
+                                <li class="mb-2">
+                                    <i class="fas fa-check text-success me-2"></i>
+                                    Búsqueda de bodegas específicas
+                                </li>
+                                <li class="mb-2">
+                                    <i class="fas fa-check text-success me-2"></i>
+                                    Información de contacto y productos
+                                </li>
+                                <li class="mb-2">
+                                    <i class="fas fa-check text-success me-2"></i>
+                                    Navegación intuitiva
+                                </li>
+                            </ul>
+                            <a href="mapa/mapa-interactivo.html" class="btn btn-success btn-lg w-100 rounded-pill">
+                                <i class="fas fa-external-link-alt me-2"></i>
+                                Acceder al Mapa
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sistema de Vedas -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="card service-card h-100 border-0 shadow-sm hover-lift">
+                        <div class="card-body text-center p-4">
+                            <div class="service-icon bg-info bg-opacity-10 rounded-circle mx-auto mb-4 d-flex align-items-center justify-content-center" style="width: 80px; height: 80px;">
+                                <i class="fas fa-fish fa-2x text-info"></i>
+                            </div>
+                            <h4 class="card-title fw-bold mb-3">Sistema de Vedas CONAPESCA</h4>
+                            <p class="card-text text-muted mb-4">
+                                Sistema oficial para consultar las vedas pesqueras vigentes establecidas por CONAPESCA, 
+                                con búsqueda avanzada por especie, fecha y zona geográfica.
+                            </p>
+                            <ul class="list-unstyled text-start small mb-4">
+                                <li class="mb-2">
+                                    <i class="fas fa-check text-info me-2"></i>
+                                    Búsqueda por especie, fecha o tipo
+                                </li>
+                                <li class="mb-2">
+                                    <i class="fas fa-check text-info me-2"></i>
+                                    Reportes en PDF y Excel
+                                </li>
+                                <li class="mb-2">
+                                    <i class="fas fa-check text-info me-2"></i>
+                                    Base de datos actualizada
+                                </li>
+                                <li class="mb-2">
+                                    <i class="fas fa-check text-info me-2"></i>
+                                    Análisis estadístico visual
+                                </li>
+                            </ul>
+                            <a href="vedas/consulta-vedas.html" class="btn btn-info btn-lg w-100 rounded-pill">
+                                <i class="fas fa-search me-2"></i>
+                                Consultar Vedas
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Directorio de Bodegas -->
+                <div class="col-lg-4 col-md-6 mx-auto">
+                    <div class="card service-card h-100 border-0 shadow-sm hover-lift">
+                        <div class="card-body text-center p-4">
+                            <div class="service-icon bg-warning bg-opacity-10 rounded-circle mx-auto mb-4 d-flex align-items-center justify-content-center" style="width: 80px; height: 80px;">
+                                <i class="fas fa-address-book fa-2x text-warning"></i>
+                            </div>
+                            <h4 class="card-title fw-bold mb-3">Registro de Comercializadores</h4>
+                            <p class="card-text text-muted mb-4">
+                                Directorio oficial de comercializadores registrados ante CONAPESCA, con información 
+                                de contacto actualizada y productos autorizados para comercialización.
+                            </p>
+                            <ul class="list-unstyled text-start small mb-4">
+                                <li class="mb-2">
+                                    <i class="fas fa-check text-warning me-2"></i>
+                                    Información de contacto completa
+                                </li>
+                                <li class="mb-2">
+                                    <i class="fas fa-check text-warning me-2"></i>
+                                    Productos comercializados
+                                </li>
+                                <li class="mb-2">
+                                    <i class="fas fa-check text-warning me-2"></i>
+                                    Búsqueda avanzada
+                                </li>
+                                <li class="mb-2">
+                                    <i class="fas fa-check text-warning me-2"></i>
+                                    Datos siempre actualizados
+                                </li>
+                            </ul>
+                            <a href="directorio/index.html" class="btn btn-warning btn-lg w-100 rounded-pill text-white">
+                                <i class="fas fa-list me-2"></i>
+                                Ver Directorio
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Información del Mercado -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center mb-5">
+                    <h2 class="display-5 fw-bold text-dark mb-3">Mercado de la Nueva Viga</h2>
+                    <p class="lead text-muted">El mercado de productos del mar más grande de Latinoamérica</p>
+                </div>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-body text-center">
+                            <div class="bg-primary bg-opacity-10 rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center" style="width: 60px; height: 60px;">
+                                <i class="fas fa-fish fa-lg text-primary"></i>
+                            </div>
+                            <h5 class="card-title fw-bold">Mariscos Frescos</h5>
+                            <p class="card-text small text-muted">
+                                Los mejores productos del mar del litoral mexicano y de acuacultura sostenible.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-body text-center">
+                            <div class="bg-success bg-opacity-10 rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center" style="width: 60px; height: 60px;">
+                                <i class="fas fa-utensils fa-lg text-success"></i>
+                            </div>
+                            <h5 class="card-title fw-bold">Restaurantes</h5>
+                            <p class="card-text small text-muted">
+                                Platillos preparados al momento con los ingredientes más frescos del mercado.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-body text-center">
+                            <div class="bg-info bg-opacity-10 rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center" style="width: 60px; height: 60px;">
+                                <i class="fas fa-store fa-lg text-info"></i>
+                            </div>
+                            <h5 class="card-title fw-bold">Bodegas Especializadas</h5>
+                            <p class="card-text small text-muted">
+                                Productos específicos del mar en bodegas especializadas con atención personalizada.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-body text-center">
+                            <div class="bg-warning bg-opacity-10 rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center" style="width: 60px; height: 60px;">
+                                <i class="fas fa-warehouse fa-lg text-warning"></i>
+                            </div>
+                            <h5 class="card-title fw-bold">Venta al Mayoreo</h5>
+                            <p class="card-text small text-muted">
+                                Para comerciantes y restaurantes, venta al mayoreo con los mejores precios.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Información de Contacto -->
+    <section id="contacto" class="py-5 bg-white">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center mb-5">
+                    <h2 class="display-5 fw-bold text-dark mb-3">Información de Contacto</h2>
+                    <p class="lead text-muted">Estamos aquí para ayudarte con tus consultas y trámites</p>
+                </div>
+            </div>
+            
+            <div class="row g-4">
+                <!-- Ubicación -->
+                <div class="col-md-4">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-body text-center">
+                            <div class="bg-success bg-opacity-10 rounded-circle mx-auto mb-4 d-flex align-items-center justify-content-center" style="width: 70px; height: 70px;">
+                                <i class="fas fa-map-marker-alt fa-2x text-success"></i>
+                            </div>
+                            <h5 class="card-title fw-bold">Ubicación</h5>
+                            <div class="text-muted">
+                                <p class="mb-2"><strong>Mercado de Mariscos La Nueva Viga</strong></p>
+                                <p class="mb-2">Eje 6 Sur 560</p>
+                                <p class="mb-2">Área Federal Central de Abastos</p>
+                                <p class="mb-0">Alc. Iztapalapa, 09040</p>
+                                <p class="mb-0"><strong>Ciudad de México</strong></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Horarios -->
+                <div class="col-md-4">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-body text-center">
+                            <div class="bg-info bg-opacity-10 rounded-circle mx-auto mb-4 d-flex align-items-center justify-content-center" style="width: 70px; height: 70px;">
+                                <i class="fas fa-clock fa-2x text-info"></i>
+                            </div>
+                            <h5 class="card-title fw-bold">Horarios de Atención</h5>
+                            <div class="text-muted">
+                                <p class="mb-2">
+                                    <i class="fas fa-calendar-week me-2 text-success"></i>
+                                    <strong>Lunes a Viernes</strong>
+                                </p>
+                                <p class="mb-3">8:00 AM - 3:00 PM</p>
+                                <p class="mb-2">
+                                    <i class="fas fa-calendar-day me-2 text-warning"></i>
+                                    <strong>Sábados</strong>
+                                </p>
+                                <p class="mb-3">Previa cita</p>
+                                <p class="mb-0">
+                                    <i class="fas fa-times-circle me-2 text-danger"></i>
+                                    <strong>Domingos:</strong> Cerrado
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contacto -->
+                <div class="col-md-4">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-body text-center">
+                            <div class="bg-primary bg-opacity-10 rounded-circle mx-auto mb-4 d-flex align-items-center justify-content-center" style="width: 70px; height: 70px;">
+                                <i class="fas fa-phone fa-2x text-primary"></i>
+                            </div>
+                            <h5 class="card-title fw-bold">Contacto Directo</h5>
+                            <div class="text-muted">
+                                <p class="mb-2">
+                                    <i class="fas fa-phone me-2 text-success"></i>
+                                    <strong>Teléfono Principal</strong>
+                                </p>
+                                <p class="mb-3">
+                                    <a href="tel:+525538711000" class="text-decoration-none">
+                                        (55) 3871-1000
+                                    </a>
+                                </p>
+                                <p class="mb-2">
+                                    <i class="fas fa-phone-square me-2 text-info"></i>
+                                    <strong>Oficina de Pesca</strong>
+                                </p>
+                                <p class="mb-3">Extensión: 59220</p>
+                                <p class="mb-0">
+                                    <i class="fas fa-exclamation-triangle me-2 text-warning"></i>
+                                    <strong>Emergencias:</strong> 24/7
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trámites y Servicios -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center mb-5">
+                    <h2 class="display-6 fw-bold text-dark mb-3">Trámites y Servicios</h2>
+                    <p class="lead text-muted">Gestiona tus trámites pesqueros de manera eficiente</p>
+                </div>
+            </div>
+            
+            <div class="row g-3">
+                <div class="col-md-6 col-lg-4">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body text-center py-4">
+                            <i class="fas fa-ship text-primary fa-2x mb-3"></i>
+                            <h6 class="fw-bold">Registro de Embarcaciones</h6>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body text-center py-4">
+                            <i class="fas fa-certificate text-success fa-2x mb-3"></i>
+                            <h6 class="fw-bold">Permisos de Pesca</h6>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body text-center py-4">
+                            <i class="fas fa-microscope text-info fa-2x mb-3"></i>
+                            <h6 class="fw-bold">Certificaciones Sanitarias</h6>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body text-center py-4">
+                            <i class="fas fa-search text-warning fa-2x mb-3"></i>
+                            <h6 class="fw-bold">Inspecciones</h6>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body text-center py-4">
+                            <i class="fas fa-chalkboard-teacher text-danger fa-2x mb-3"></i>
+                            <h6 class="fw-bold">Asesorías Técnicas</h6>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body text-center py-4">
+                            <i class="fas fa-file-alt text-secondary fa-2x mb-3"></i>
+                            <h6 class="fw-bold">Recursos y Formularios</h6>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-light py-5">
+        <div class="container">
+            <div class="row g-4">
+                <!-- Información Principal -->
+                <div class="col-lg-4">
+                    <h5 class="fw-bold mb-3">
+                        <i class="fas fa-anchor me-2 text-success"></i>
+                        CONAPESCA Oficina Nueva Viga
+                    </h5>
+                    <p class="text-muted">
+                        Portal oficial de la Comisión Nacional de Acuacultura y Pesca - Oficina Regional Nueva Viga. 
+                        Regulación y gestión pesquera en el mercado más grande de Latinoamérica.
+                    </p>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="text-light" title="Facebook">
+                            <i class="fab fa-facebook-f fa-lg"></i>
+                        </a>
+                        <a href="#" class="text-light" title="Twitter">
+                            <i class="fab fa-twitter fa-lg"></i>
+                        </a>
+                        <a href="#" class="text-light" title="Instagram">
+                            <i class="fab fa-instagram fa-lg"></i>
+                        </a>
+                        <a href="#" class="text-light" title="YouTube">
+                            <i class="fab fa-youtube fa-lg"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Enlaces Rápidos -->
+                <div class="col-lg-2 col-md-4">
+                    <h6 class="fw-bold mb-3">Enlaces Rápidos</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2">
+                            <a href="index.html" class="text-muted text-decoration-none hover-light">
+                                <i class="fas fa-home me-2"></i>Inicio
+                            </a>
+                        </li>
+                        <li class="mb-2">
+                            <a href="mapa/mapa-interactivo.html" class="text-muted text-decoration-none hover-light">
+                                <i class="fas fa-map me-2"></i>Mapa
+                            </a>
+                        </li>
+                        <li class="mb-2">
+                            <a href="vedas/consulta-vedas.html" class="text-muted text-decoration-none hover-light">
+                                <i class="fas fa-fish me-2"></i>Vedas
+                            </a>
+                        </li>
+                        <li class="mb-2">
+                            <a href="directorio/index.html" class="text-muted text-decoration-none hover-light">
+                                <i class="fas fa-book me-2"></i>Directorio
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Servicios -->
+                <div class="col-lg-3 col-md-4">
+                    <h6 class="fw-bold mb-3">Servicios</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2">
+                            <a href="#" class="text-muted text-decoration-none hover-light">
+                                <i class="fas fa-ship me-2"></i>Registro de Embarcaciones
+                            </a>
+                        </li>
+                        <li class="mb-2">
+                            <a href="#" class="text-muted text-decoration-none hover-light">
+                                <i class="fas fa-certificate me-2"></i>Permisos de Pesca
+                            </a>
+                        </li>
+                        <li class="mb-2">
+                            <a href="#" class="text-muted text-decoration-none hover-light">
+                                <i class="fas fa-microscope me-2"></i>Inspecciones
+                            </a>
+                        </li>
+                        <li class="mb-2">
+                            <a href="#" class="text-muted text-decoration-none hover-light">
+                                <i class="fas fa-file-alt me-2"></i>Formularios
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Contacto -->
+                <div class="col-lg-3 col-md-4">
+                    <h6 class="fw-bold mb-3">Contacto</h6>
+                    <div class="text-muted">
+                        <div class="mb-2">
+                            <i class="fas fa-map-marker-alt me-2"></i>
+                            <small>Eje 6 Sur 560, Iztapalapa, CDMX</small>
+                        </div>
+                        <div class="mb-2">
+                            <i class="fas fa-phone me-2"></i>
+                            <small>(55) 3871-1000 ext. 59220</small>
+                        </div>
+                        <div class="mb-2">
+                            <i class="fas fa-clock me-2"></i>
+                            <small>Lun-Vie: 8:00 AM - 3:00 PM</small>
+                        </div>
+                        <div class="mb-0">
+                            <i class="fas fa-envelope me-2"></i>
+                            <small>oficina.pesca@nuevaviga.gob.mx</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Línea divisoria y copyright -->
+            <hr class="my-4">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <small class="text-muted">
+                        © 2025 CONAPESCA - Oficina Regional Nueva Viga. Todos los derechos reservados.
+                    </small>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <small class="text-muted">
+                        <a href="#" class="text-muted text-decoration-none me-3">Aviso de Privacidad</a>
+                        <a href="#" class="text-muted text-decoration-none">Términos de Uso</a>
+                    </small>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- JavaScript personalizado -->
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

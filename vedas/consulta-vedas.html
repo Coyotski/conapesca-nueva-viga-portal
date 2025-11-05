@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Vedas Pesqueras - CONAPESCA Oficina Nueva Viga</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    
+    <!-- Chart.js para gráficos -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- jsPDF para generar PDFs -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    
+    <!-- SheetJS para Excel -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    
+    <!-- Estilos unificados -->
+    <link rel="stylesheet" href="../assets/css/main.css">
+    
+    <style>
+        .navbar-brand {
+            font-weight: bold;
+            color: #2E8B57 !important;
+        }
+        .card-header {
+            background-color: #2E8B57;
+            color: white;
+        }
+        .btn-primary {
+            background-color: #2E8B57;
+            border-color: #2E8B57;
+        }
+        .btn-primary:hover {
+            background-color: #236B47;
+            border-color: #236B47;
+        }
+        .status-bar {
+            background-color: #f8f9fa;
+            border-top: 1px solid #dee2e6;
+            padding: 8px 0;
+            font-size: 0.9rem;
+        }
+        .result-item {
+            border-left: 4px solid #2E8B57;
+            margin-bottom: 15px;
+        }
+        .species-icon {
+            font-size: 1.5em;
+            color: #2E8B57;
+        }
+        .stats-card {
+            border-left: 4px solid #2E8B57;
+        }
+        .loading {
+            display: none;
+        }
+        .csv-preview {
+            max-height: 200px;
+            overflow-y: auto;
+            font-family: monospace;
+            font-size: 0.8rem;
+        }
+        .chart-container {
+            position: relative;
+            margin: 10px 0;
+        }
+        .chart-container canvas {
+            max-width: 100% !important;
+            height: auto !important;
+        }
+        .stats-card .card-body {
+            padding: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navegación Unificada -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="../index.html">
+                <i class="fas fa-anchor me-2 text-success"></i>
+                CONAPESCA Nueva Viga
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../index.html">
+                            <i class="fas fa-home me-1"></i>Inicio
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../mapa/mapa-interactivo.html">
+                            <i class="fas fa-map-marked-alt me-1"></i>Mapa Interactivo
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="consulta-vedas.html">
+                            <i class="fas fa-fish me-1"></i>Consulta de Vedas
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../directorio/index.html">
+                            <i class="fas fa-address-book me-1"></i>Directorio
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contacto">
+                            <i class="fas fa-phone me-1"></i>Contacto
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Espaciado para navbar fija -->
+    <div style="height: 80px;"></div>
+    
+    <!-- Header de la página -->
+    <section class="bg-success text-white py-4">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h1 class="h3 mb-1">
+                        <i class="fas fa-fish me-2"></i>
+                        Sistema Oficial de Vedas CONAPESCA
+                    </h1>
+                    <p class="mb-0 opacity-75">Consulta vedas pesqueras vigentes establecidas por CONAPESCA</p>
+                </div>
+                <div class="col-md-4 text-md-end">
+                    <button class="btn btn-outline-light btn-sm" onclick="cambiarArchivo()">
+                        <i class="fas fa-file-csv me-2"></i>Cambiar CSV
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Container Principal -->
+    <div class="container mt-4">
+        <!-- Información del archivo -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="alert alert-info" role="alert">
+                    <strong>Archivo actual:</strong> <span id="archivoActual">Ninguno seleccionado</span>
+                    <input type="file" id="csvFile" accept=".csv" class="d-none" onchange="cargarArchivo()">
+                </div>
+            </div>
+        </div>
+
+        <!-- Pestañas de consulta -->
+        <div class="row">
+            <div class="col-12">
+                <ul class="nav nav-pills mb-3" id="pills-tab" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="pills-tipo-tab" data-bs-toggle="pill" data-bs-target="#pills-tipo" type="button">
+                            <i class="bi bi-filter"></i> Por Tipo de Veda
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="pills-fecha-tab" data-bs-toggle="pill" data-bs-target="#pills-fecha" type="button">
+                            <i class="bi bi-calendar"></i> Por Fecha
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="pills-especie-tab" data-bs-toggle="pill" data-bs-target="#pills-especie" type="button">
+                            <i class="bi bi-search"></i> Por Especie
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="pills-estadisticas-tab" data-bs-toggle="pill" data-bs-target="#pills-estadisticas" type="button">
+                            <i class="bi bi-graph-up"></i> Estadísticas
+                        </button>
+                    </li>
+                </ul>
+                
+                <div class="tab-content" id="pills-tabContent">
+                    <!-- Pestaña Por Tipo -->
+                    <div class="tab-pane fade show active" id="pills-tipo" role="tabpanel">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="mb-0">Consulta por Tipo de Veda</h5>
+                            </div>
+                            <div class="card-body">
+                                <p>Seleccione el tipo de veda a consultar:</p>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="tipoVeda" id="temporal" value="temporal">
+                                    <label class="form-check-label" for="temporal">
+                                        <i class="bi bi-clock"></i> Vedas Temporales
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="tipoVeda" id="permanente" value="permanente">
+                                    <label class="form-check-label" for="permanente">
+                                        <i class="bi bi-exclamation-circle"></i> Vedas Permanentes
+                                    </label>
+                                </div>
+                                <button class="btn btn-primary mt-3" onclick="consultarPorTipo()">
+                                    <i class="bi bi-search"></i> Consultar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pestaña Por Fecha -->
+                    <div class="tab-pane fade" id="pills-fecha" role="tabpanel">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="mb-0">Consulta por Fecha</h5>
+                            </div>
+                            <div class="card-body">
+                                <p>Seleccione el tipo de consulta por fecha:</p>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="tipoFecha" id="dia" value="dia" checked onchange="actualizarFechaUI()">
+                                    <label class="form-check-label" for="dia">
+                                        Consultar por día específico (DD/MM)
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="tipoFecha" id="rango" value="rango" onchange="actualizarFechaUI()">
+                                    <label class="form-check-label" for="rango">
+                                        Consultar por rango de fechas (DD/MM)
+                                    </label>
+                                </div>
+                                
+                                <div class="row mt-3">
+                                    <div class="col-md-6">
+                                        <label for="fechaInicio" class="form-label">Fecha:</label>
+                                        <input type="text" class="form-control" id="fechaInicio" placeholder="DD/MM">
+                                    </div>
+                                    <div class="col-md-6" id="fechaFinContainer" style="display: none;">
+                                        <label for="fechaFin" class="form-label">Fecha fin:</label>
+                                        <input type="text" class="form-control" id="fechaFin" placeholder="DD/MM">
+                                    </div>
+                                </div>
+                                
+                                <button class="btn btn-primary mt-3" onclick="consultarPorFecha()">
+                                    <i class="bi bi-search"></i> Consultar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pestaña Por Especie -->
+                    <div class="tab-pane fade" id="pills-especie" role="tabpanel">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="mb-0">Consulta por Especie</h5>
+                            </div>
+                            <div class="card-body">
+                                <p>Seleccione el tipo de búsqueda:</p>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="tipoEspecie" id="comun" value="comun" checked>
+                                    <label class="form-check-label" for="comun">
+                                        Buscar por nombre común
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="tipoEspecie" id="cientifico" value="cientifico">
+                                    <label class="form-check-label" for="cientifico">
+                                        Buscar por nombre científico
+                                    </label>
+                                </div>
+                                
+                                <div class="mt-3">
+                                    <label for="terminoBusqueda" class="form-label">Término de búsqueda:</label>
+                                    <input type="text" class="form-control" id="terminoBusqueda" placeholder="Escriba el nombre de la especie...">
+                                </div>
+                                
+                                <button class="btn btn-primary mt-3" onclick="consultarPorEspecie()">
+                                    <i class="bi bi-search"></i> Consultar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pestaña Estadísticas -->
+                    <div class="tab-pane fade" id="pills-estadisticas" role="tabpanel">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="mb-0">Análisis Estadístico</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row" id="statsContainer">
+                                    <div class="col-md-6">
+                                        <div class="card stats-card mb-3">
+                                            <div class="card-body">
+                                                <h6 class="card-title">Resumen de Vedas</h6>
+                                                <div id="resumenStats"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="card stats-card mb-3">
+                                            <div class="card-body">
+                                                <h6 class="card-title">Top 5 Especies</h6>
+                                                <div class="chart-container" style="position: relative; height: 250px; width: 100%;">
+                                                    <canvas id="especiesChart"></canvas>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Gráfico de distribución adicional -->
+                                <div class="row mt-3">
+                                    <div class="col-12">
+                                        <div class="card stats-card">
+                                            <div class="card-body">
+                                                <h6 class="card-title">Distribución por Tipo de Veda</h6>
+                                                <div class="chart-container" style="position: relative; height: 200px; width: 100%;">
+                                                    <canvas id="tipoVedaChart"></canvas>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Área de resultados -->
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">Resultados de la consulta</h5>
+                        <div>
+                            <button class="btn btn-outline-success btn-sm" onclick="exportarTXT()" disabled id="btnTXT">
+                                <i class="bi bi-file-text"></i> TXT
+                            </button>
+                            <button class="btn btn-outline-danger btn-sm" onclick="generarPDF()" disabled id="btnPDF">
+                                <i class="bi bi-file-pdf"></i> PDF
+                            </button>
+                            <button class="btn btn-outline-primary btn-sm" onclick="generarExcel()" disabled id="btnExcel">
+                                <i class="bi bi-file-excel"></i> Excel
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="loading text-center" id="loadingResults">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="visually-hidden">Cargando...</span>
+                            </div>
+                            <p class="mt-2">Procesando consulta...</p>
+                        </div>
+                        <div id="resultadosContainer">
+                            <p class="text-muted">Seleccione un archivo CSV y realice una consulta para ver los resultados.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Barra de estado -->
+    <div class="fixed-bottom status-bar">
+        <div class="container">
+            <span id="statusText">Seleccione un archivo CSV para comenzar</span>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Variables globales
+        let datosVedas = [];
+        let resultadosActuales = [];
+
+        // Mapeo de iconos para especies
+        const iconosEspecies = {
+            'atun': 'bi-water',
+            'mojarra': 'bi-water', 
+            'sardina': 'bi-water',
+            'pez': 'bi-water',
+            'tiburon': 'bi-exclamation-triangle',
+            'camaron': 'bi-bug',
+            'langosta': 'bi-bug',
+            'jaiba': 'bi-bug',
+            'cangrejo': 'bi-bug',
+            'abulon': 'bi-circle',
+            'almeja': 'bi-circle',
+            'pulpo': 'bi-bug',
+            'caracol': 'bi-circle',
+            'default': 'bi-info-circle'
+        };
+
+        // Función para cambiar archivo
+        function cambiarArchivo() {
+            document.getElementById('csvFile').click();
+        }
+
+        // Función para cargar archivo CSV
+        function cargarArchivo() {
+            const file = document.getElementById('csvFile').files[0];
+            if (!file) return;
+
+            document.getElementById('archivoActual').textContent = file.name;
+            actualizarStatus('Cargando ' + file.name + '...');
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const csv = e.target.result;
+                    datosVedas = procesarCSV(csv);
+                    
+                    actualizarStatus(`${datosVedas.length} registros cargados correctamente`);
+                    habilitarControles(true);
+                    generarEstadisticas();
+                    
+                    // Mostrar mensaje de éxito
+                    mostrarToast('Éxito', `Se cargaron ${datosVedas.length} registros desde: ${file.name}`, 'success');
+                    
+                } catch (error) {
+                    mostrarToast('Error', 'No se pudo cargar el archivo: ' + error.message, 'danger');
+                    actualizarStatus('Error al cargar archivo');
+                    habilitarControles(false);
+                }
+            };
+            reader.readAsText(file, 'utf-8');
+        }
+
+        // Función para procesar CSV
+        function procesarCSV(csvText) {
+            const lines = csvText.trim().split('\n');
+            const headers = lines[0].split(',').map(h => h.trim());
+            
+            // Verificar columnas requeridas
+            const requeridas = ['ESPECIE', 'NOMBRE CIENTIFICO', 'ZONA', 'PERIODO'];
+            const faltantes = requeridas.filter(col => !headers.includes(col));
+            
+            if (faltantes.length > 0) {
+                throw new Error(`Faltan las columnas: ${faltantes.join(', ')}`);
+            }
+
+            const datos = [];
+            for (let i = 1; i < lines.length; i++) {
+                if (lines[i].trim() === '') continue;
+                
+                const values = lines[i].split(',').map(v => v.trim());
+                const row = {};
+                
+                headers.forEach((header, index) => {
+                    row[header] = values[index] || '';
+                });
+                
+                // Procesar fechas
+                row.PERIODOS = procesarFecha(row.PERIODO);
+                datos.push(row);
+            }
+            
+            return datos;
+        }
+
+        // Función para procesar fechas
+        function procesarFecha(textoPeriodo) {
+            if (textoPeriodo.toLowerCase().includes('permanente')) {
+                return null;
+            }
+
+            const meses = {
+                'enero': 0, 'febrero': 1, 'marzo': 2, 'abril': 3, 'mayo': 4, 'junio': 5,
+                'julio': 6, 'agosto': 7, 'septiembre': 8, 'octubre': 9, 'noviembre': 10, 'diciembre': 11
+            };
+
+            // Regex para fechas en español
+            const regex = /(\d{1,2})\s+de\s+([a-zA-Z]+)\s*(?:al|y del|y)\s*(\d{1,2})?\s*(?:de\s+([a-zA-Z]+))?/gi;
+            const matches = [...textoPeriodo.matchAll(regex)];
+            
+            const periodos = [];
+            matches.forEach(match => {
+                const diaInicio = parseInt(match[1]);
+                const mesInicio = meses[match[2].toLowerCase()];
+                const diaFin = match[3] ? parseInt(match[3]) : diaInicio;
+                const mesFin = match[4] ? meses[match[4].toLowerCase()] : mesInicio;
+                
+                if (mesInicio !== undefined && mesFin !== undefined) {
+                    const año = new Date().getFullYear();
+                    const fechaInicio = new Date(año, mesInicio, diaInicio);
+                    const fechaFin = new Date(año, mesFin, diaFin);
+                    periodos.push({inicio: fechaInicio, fin: fechaFin});
+                }
+            });
+            
+            return periodos.length > 0 ? periodos : null;
+        }
+
+        // Función para habilitar/deshabilitar controles
+        function habilitarControles(habilitar) {
+            const botones = ['btnTXT', 'btnPDF', 'btnExcel'];
+            botones.forEach(id => {
+                document.getElementById(id).disabled = !habilitar;
+            });
+        }
+
+        // Función para actualizar la UI de fecha
+        function actualizarFechaUI() {
+            const tipoFecha = document.querySelector('input[name="tipoFecha"]:checked').value;
+            const fechaFinContainer = document.getElementById('fechaFinContainer');
+            
+            if (tipoFecha === 'rango') {
+                fechaFinContainer.style.display = 'block';
+            } else {
+                fechaFinContainer.style.display = 'none';
+            }
+        }
+
+        // Función para consultar por tipo
+        function consultarPorTipo() {
+            const tipo = document.querySelector('input[name="tipoVeda"]:checked');
+            
+            if (!tipo) {
+                mostrarToast('Advertencia', 'Seleccione un tipo de veda', 'warning');
+                return;
+            }
+
+            actualizarStatus(`Buscando vedas ${tipo.value === 'temporal' ? 'temporales' : 'permanentes'}...`);
+            mostrarLoading(true);
+
+            setTimeout(() => {
+                let resultados;
+                if (tipo.value === 'temporal') {
+                    resultados = datosVedas.filter(r => !r.PERIODO.toLowerCase().startsWith('permanente'));
+                } else {
+                    resultados = datosVedas.filter(r => r.PERIODO.toLowerCase().startsWith('permanente'));
+                }
+                
+                mostrarResultados(resultados);
+                actualizarStatus(`Encontrados ${resultados.length} registros`);
+                mostrarLoading(false);
+            }, 500);
+        }
+
+        // Función para consultar por fecha
+        function consultarPorFecha() {
+            const tipoFecha = document.querySelector('input[name="tipoFecha"]:checked').value;
+            const fechaInicio = document.getElementById('fechaInicio').value;
+            
+            if (!fechaInicio) {
+                mostrarToast('Advertencia', 'Ingrese una fecha', 'warning');
+                return;
+            }
+
+            try {
+                mostrarLoading(true);
+                actualizarStatus('Buscando por fecha...');
+
+                setTimeout(() => {
+                    let resultados = [];
+                    
+                    if (tipoFecha === 'dia') {
+                        const [dia, mes] = fechaInicio.split('/').map(Number);
+                        const año = new Date().getFullYear();
+                        const fechaConsulta = new Date(año, mes - 1, dia);
+                        
+                        resultados = datosVedas.filter(registro => {
+                            if (!registro.PERIODOS) return false;
+                            
+                            return registro.PERIODOS.some(periodo => 
+                                fechaConsulta >= periodo.inicio && fechaConsulta <= periodo.fin
+                            );
+                        });
+                        
+                        actualizarStatus(`Encontrados ${resultados.length} registros para ${fechaInicio}`);
+                        
+                    } else { // rango
+                        const fechaFin = document.getElementById('fechaFin').value;
+                        if (!fechaFin) {
+                            mostrarToast('Advertencia', 'Ingrese la fecha de fin', 'warning');
+                            mostrarLoading(false);
+                            return;
+                        }
+                        
+                        const [diaIni, mesIni] = fechaInicio.split('/').map(Number);
+                        const [diaFin, mesFin] = fechaFin.split('/').map(Number);
+                        const año = new Date().getFullYear();
+                        
+                        const fechaInicioConsulta = new Date(año, mesIni - 1, diaIni);
+                        const fechaFinConsulta = new Date(año, mesFin - 1, diaFin);
+                        
+                        resultados = datosVedas.filter(registro => {
+                            if (!registro.PERIODOS) return false;
+                            
+                            return registro.PERIODOS.some(periodo => 
+                                !(periodo.fin < fechaInicioConsulta || periodo.inicio > fechaFinConsulta)
+                            );
+                        });
+                        
+                        actualizarStatus(`Encontrados ${resultados.length} registros entre ${fechaInicio} y ${fechaFin}`);
+                    }
+                    
+                    mostrarResultados(resultados);
+                    mostrarLoading(false);
+                }, 500);
+                
+            } catch (error) {
+                mostrarToast('Error', 'Formato de fecha incorrecto. Use DD/MM', 'danger');
+                mostrarLoading(false);
+                actualizarStatus('Error en formato de fecha');
+            }
+        }
+
+        // Función para consultar por especie
+        function consultarPorEspecie() {
+            const tipoEspecie = document.querySelector('input[name="tipoEspecie"]:checked').value;
+            const termino = document.getElementById('terminoBusqueda').value.trim();
+            
+            if (!termino) {
+                mostrarToast('Advertencia', 'Ingrese un término de búsqueda', 'warning');
+                return;
+            }
+
+            mostrarLoading(true);
+            actualizarStatus(`Buscando '${termino}'...`);
+
+            setTimeout(() => {
+                let resultados;
+                const terminoLower = termino.toLowerCase();
+                
+                if (tipoEspecie === 'comun') {
+                    resultados = datosVedas.filter(r => 
+                        r.ESPECIE.toLowerCase().includes(terminoLower)
+                    );
+                } else {
+                    resultados = datosVedas.filter(r => 
+                        r['NOMBRE CIENTIFICO'].toLowerCase().includes(terminoLower)
+                    );
+                }
+                
+                mostrarResultados(resultados);
+                actualizarStatus(`Encontrados ${resultados.length} registros`);
+                mostrarLoading(false);
+            }, 500);
+        }
+
+        // Función para mostrar resultados
+        function mostrarResultados(resultados) {
+            resultadosActuales = resultados;
+            const container = document.getElementById('resultadosContainer');
+            
+            if (resultados.length === 0) {
+                container.innerHTML = '<p class="text-muted">No se encontraron resultados.</p>';
+                return;
+            }
+            
+            let html = '';
+            resultados.forEach((registro, index) => {
+                const icono = obtenerIconoEspecie(registro.ESPECIE);
+                html += `
+                    <div class="result-item p-3 bg-light rounded mb-3">
+                        <div class="row">
+                            <div class="col-1">
+                                <i class="species-icon ${icono}"></i>
+                            </div>
+                            <div class="col-11">
+                                <h6 class="mb-1"><strong>#${index + 1} - ${registro.ESPECIE}</strong></h6>
+                                <p class="mb-1"><em>${registro['NOMBRE CIENTIFICO']}</em></p>
+                                <p class="mb-1"><strong>Zona:</strong> ${registro.ZONA}</p>
+                                <p class="mb-0"><strong>Período:</strong> ${registro.PERIODO}</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            html += `<div class="alert alert-info mt-3">
+                <strong>Total de registros encontrados:</strong> ${resultados.length}
+            </div>`;
+            
+            container.innerHTML = html;
+        }
+
+        // Función para obtener icono de especie
+        function obtenerIconoEspecie(especie) {
+            const especieLower = especie.toLowerCase();
+            
+            for (const [palabra, icono] of Object.entries(iconosEspecies)) {
+                if (palabra !== 'default' && especieLower.includes(palabra)) {
+                    return icono;
+                }
+            }
+            
+            return iconosEspecies.default;
+        }
+
+        // Función para generar estadísticas
+        function generarEstadisticas() {
+            if (datosVedas.length === 0) return;
+            
+            // Contar tipos de veda
+            const temporales = datosVedas.filter(r => !r.PERIODO.toLowerCase().startsWith('permanente')).length;
+            const permanentes = datosVedas.length - temporales;
+            
+            // Especies únicas
+            const especiesUnicas = new Set(datosVedas.map(r => r.ESPECIE));
+            const zonasUnicas = new Set(datosVedas.map(r => r.ZONA));
+            
+            // Mostrar resumen
+            const resumenHTML = `
+                <table class="table table-sm table-borderless">
+                    <tr><td><strong>Total de Vedas:</strong></td><td class="text-end"><span class="badge bg-primary">${datosVedas.length}</span></td></tr>
+                    <tr><td><strong>Vedas Temporales:</strong></td><td class="text-end"><span class="badge bg-success">${temporales}</span></td></tr>
+                    <tr><td><strong>Vedas Permanentes:</strong></td><td class="text-end"><span class="badge bg-danger">${permanentes}</span></td></tr>
+                    <tr><td><strong>Especies Únicas:</strong></td><td class="text-end"><span class="badge bg-info">${especiesUnicas.size}</span></td></tr>
+                    <tr><td><strong>Zonas Únicas:</strong></td><td class="text-end"><span class="badge bg-secondary">${zonasUnicas.size}</span></td></tr>
+                </table>
+            `;
+            
+            document.getElementById('resumenStats').innerHTML = resumenHTML;
+            
+            // Generar gráficos con un pequeño delay para asegurar que el DOM esté listo
+            setTimeout(() => {
+                generarGraficoEspecies();
+                generarGraficoTipoVeda();
+            }, 100);
+        }
+
+        // Variables para gráficos
+        let chartEspeciesInstance = null;
+        let chartTipoInstance = null;
+
+        // Función para generar gráfico de especies
+        function generarGraficoEspecies() {
+            const canvas = document.getElementById('especiesChart');
+            if (!canvas) return;
+            
+            const ctx = canvas.getContext('2d');
+            
+            // Contar especies
+            const especiesCount = {};
+            datosVedas.forEach(registro => {
+                const especie = registro.ESPECIE;
+                especiesCount[especie] = (especiesCount[especie] || 0) + 1;
+            });
+            
+            // Top 5 especies
+            const especies = Object.entries(especiesCount)
+                .sort(([,a], [,b]) => b - a)
+                .slice(0, 5);
+            
+            const labels = especies.map(([especie]) => {
+                // Truncar nombres largos
+                return especie.length > 15 ? especie.substring(0, 12) + '...' : especie;
+            });
+            const data = especies.map(([,count]) => count);
+            
+            // Destruir gráfico anterior si existe
+            if (chartEspeciesInstance) {
+                chartEspeciesInstance.destroy();
+            }
+            
+            chartEspeciesInstance = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Número de Vedas',
+                        data: data,
+                        backgroundColor: [
+                            'rgba(46, 139, 87, 0.8)',
+                            'rgba(46, 139, 87, 0.6)',
+                            'rgba(46, 139, 87, 0.4)',
+                            'rgba(46, 139, 87, 0.3)',
+                            'rgba(46, 139, 87, 0.2)'
+                        ],
+                        borderColor: 'rgba(46, 139, 87, 1)',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: {
+                                title: function(context) {
+                                    // Mostrar nombre completo en tooltip
+                                    const index = context[0].dataIndex;
+                                    return Object.keys(especiesCount)[index];
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                stepSize: 1
+                            }
+                        },
+                        x: {
+                            ticks: {
+                                maxRotation: 45,
+                                minRotation: 0,
+                                font: {
+                                    size: 10
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Función para generar gráfico de distribución por tipo
+        function generarGraficoTipoVeda() {
+            const canvas = document.getElementById('tipoVedaChart');
+            if (!canvas) return;
+            
+            const ctx = canvas.getContext('2d');
+            
+            // Contar tipos de veda
+            const temporales = datosVedas.filter(r => !r.PERIODO.toLowerCase().startsWith('permanente')).length;
+            const permanentes = datosVedas.length - temporales;
+            
+            // Destruir gráfico anterior si existe
+            if (chartTipoInstance) {
+                chartTipoInstance.destroy();
+            }
+            
+            chartTipoInstance = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Vedas Temporales', 'Vedas Permanentes'],
+                    datasets: [{
+                        data: [temporales, permanentes],
+                        backgroundColor: [
+                            'rgba(46, 139, 87, 0.8)',
+                            'rgba(220, 53, 69, 0.8)'
+                        ],
+                        borderColor: [
+                            'rgba(46, 139, 87, 1)',
+                            'rgba(220, 53, 69, 1)'
+                        ],
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                padding: 20,
+                                font: {
+                                    size: 12
+                                }
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    const label = context.label || '';
+                                    const value = context.raw;
+                                    const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                                    const percentage = Math.round((value / total) * 100);
+                                    return `${label}: ${value} (${percentage}%)`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Función para exportar a TXT
+        function exportarTXT() {
+            if (resultadosActuales.length === 0) {
+                mostrarToast('Advertencia', 'No hay resultados para exportar', 'warning');
+                return;
+            }
+
+            let contenido = '=' + '='.repeat(99) + '\n';
+            contenido += 'RESULTADOS DE CONSULTA DE VEDAS PESQUERAS\n';
+            contenido += `Fecha de exportación: ${new Date().toLocaleString('es-ES')}\n`;
+            contenido += '=' + '='.repeat(99) + '\n\n';
+
+            resultadosActuales.forEach((registro, index) => {
+                contenido += `REGISTRO ${index + 1}:\n`;
+                contenido += `Especie: ${registro.ESPECIE}\n`;
+                contenido += `Nombre científico: ${registro['NOMBRE CIENTIFICO']}\n`;
+                contenido += `Zona: ${registro.ZONA}\n`;
+                contenido += `Periodo de veda: ${registro.PERIODO}\n`;
+                contenido += '-'.repeat(100) + '\n\n';
+            });
+
+            contenido += `Total de registros encontrados: ${resultadosActuales.length}\n`;
+
+            descargarArchivo(contenido, `vedas_export_${new Date().toISOString().slice(0,10)}.txt`, 'text/plain');
+            mostrarToast('Éxito', 'Archivo TXT exportado exitosamente', 'success');
+        }
+
+        // Función para generar PDF
+        function generarPDF() {
+            if (resultadosActuales.length === 0) {
+                mostrarToast('Advertencia', 'No hay resultados para generar PDF', 'warning');
+                return;
+            }
+
+            actualizarStatus('Generando PDF...');
+            
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+            
+            // Título
+            doc.setFontSize(16);
+            doc.text('REPORTE DE VEDAS PESQUERAS - MÉXICO', 105, 20, { align: 'center' });
+            
+            doc.setFontSize(12);
+            doc.text('Oficina de Pesca en la Nueva Viga', 105, 30, { align: 'center' });
+            
+            // Información del reporte
+            doc.setFontSize(10);
+            doc.text(`Fecha del reporte: ${new Date().toLocaleString('es-ES')}`, 20, 45);
+            doc.text(`Total de registros: ${resultadosActuales.length}`, 20, 52);
+            
+            // Contenido
+            let y = 65;
+            doc.setFontSize(9);
+            
+            resultadosActuales.forEach((registro, index) => {
+                if (y > 270) { // Nueva página
+                    doc.addPage();
+                    y = 20;
+                }
+                
+                doc.setFont(undefined, 'bold');
+                doc.text(`#${index + 1} - ${registro.ESPECIE}`, 20, y);
+                y += 7;
+                
+                doc.setFont(undefined, 'italic');
+                doc.text(registro['NOMBRE CIENTIFICO'], 20, y);
+                y += 7;
+                
+                doc.setFont(undefined, 'normal');
+                doc.text(`Zona: ${registro.ZONA}`, 20, y);
+                y += 7;
+                
+                doc.text(`Período: ${registro.PERIODO}`, 20, y);
+                y += 10;
+                
+                // Línea separadora
+                doc.line(20, y, 190, y);
+                y += 5;
+            });
+            
+            doc.save(`reporte_vedas_${new Date().toISOString().slice(0,10)}.pdf`);
+            actualizarStatus('PDF generado exitosamente');
+            mostrarToast('Éxito', 'Reporte PDF generado exitosamente', 'success');
+        }
+
+        // Función para generar Excel
+        function generarExcel() {
+            if (resultadosActuales.length === 0) {
+                mostrarToast('Advertencia', 'No hay resultados para generar Excel', 'warning');
+                return;
+            }
+
+            actualizarStatus('Generando Excel...');
+            
+            const wb = XLSX.utils.book_new();
+            
+            // Preparar datos
+            const datos = [
+                ['#', 'Especie', 'Nombre Científico', 'Zona', 'Período', 'Tipo']
+            ];
+            
+            resultadosActuales.forEach((registro, index) => {
+                const tipoVeda = registro.PERIODO.toLowerCase().startsWith('permanente') ? 'Permanente' : 'Temporal';
+                datos.push([
+                    index + 1,
+                    registro.ESPECIE,
+                    registro['NOMBRE CIENTIFICO'],
+                    registro.ZONA,
+                    registro.PERIODO,
+                    tipoVeda
+                ]);
+            });
+            
+            const ws = XLSX.utils.aoa_to_sheet(datos);
+            
+            // Ajustar anchos de columna
+            ws['!cols'] = [
+                { width: 5 },
+                { width: 25 },
+                { width: 30 },
+                { width: 35 },
+                { width: 40 },
+                { width: 12 }
+            ];
+            
+            XLSX.utils.book_append_sheet(wb, ws, 'Vedas Pesqueras');
+            XLSX.writeFile(wb, `reporte_vedas_${new Date().toISOString().slice(0,10)}.xlsx`);
+            
+            actualizarStatus('Excel generado exitosamente');
+            mostrarToast('Éxito', 'Reporte Excel generado exitosamente', 'success');
+        }
+
+        // Funciones auxiliares
+        function mostrarLoading(mostrar) {
+            document.getElementById('loadingResults').style.display = mostrar ? 'block' : 'none';
+        }
+
+        function actualizarStatus(mensaje) {
+            document.getElementById('statusText').textContent = mensaje;
+        }
+
+        function descargarArchivo(contenido, nombreArchivo, tipo) {
+            const blob = new Blob([contenido], { type: tipo });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = nombreArchivo;
+            document.body.appendChild(a);
+            a.click();
+            window.URL.revokeObjectURL(url);
+            document.body.removeChild(a);
+        }
+
+        function mostrarToast(titulo, mensaje, tipo) {
+            // Crear toast dinámico
+            const toastHtml = `
+                <div class="toast align-items-center text-white bg-${tipo} border-0" role="alert">
+                    <div class="d-flex">
+                        <div class="toast-body">
+                            <strong>${titulo}:</strong> ${mensaje}
+                        </div>
+                        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+                    </div>
+                </div>
+            `;
+            
+            // Crear contenedor de toasts si no existe
+            let toastContainer = document.getElementById('toastContainer');
+            if (!toastContainer) {
+                toastContainer = document.createElement('div');
+                toastContainer.id = 'toastContainer';
+                toastContainer.className = 'toast-container position-fixed top-0 end-0 p-3';
+                document.body.appendChild(toastContainer);
+            }
+            
+            // Agregar toast
+            const toastElement = document.createElement('div');
+            toastElement.innerHTML = toastHtml;
+            toastContainer.appendChild(toastElement.firstElementChild);
+            
+            // Mostrar toast
+            const toast = new bootstrap.Toast(toastElement.firstElementChild);
+            toast.show();
+            
+            // Limpiar después de que se oculte
+            toastElement.firstElementChild.addEventListener('hidden.bs.toast', function () {
+                toastContainer.removeChild(this);
+            });
+        }
+
+        // Inicialización
+        document.addEventListener('DOMContentLoaded', function() {
+            // Cargar archivo de prueba automáticamente si existe
+            fetch('vedas.csv')
+                .then(response => response.text())
+                .then(csvText => {
+                    datosVedas = procesarCSV(csvText);
+                    document.getElementById('archivoActual').textContent = 'vedas.csv (archivo de prueba)';
+                    actualizarStatus(`${datosVedas.length} registros cargados desde archivo de prueba`);
+                    habilitarControles(true);
+                    generarEstadisticas();
+                })
+                .catch(() => {
+                    // No hacer nada si no existe el archivo
+                    console.log('Archivo vedas.csv no encontrado');
+                });
+        });
+    </script>
+
+    <!-- JavaScript unificado -->
+    <script src="../assets/js/main.js"></script>
+</body>
+</html>
